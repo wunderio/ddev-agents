@@ -26,6 +26,11 @@ services:
       - no-new-privileges:true
     volumes:
       - ../:/workspace:cached
+      # Read-only: files in .ddev/ and .devcontainer/ drive commands that run on
+      # the host (DDEV hooks and host commands, the devcontainer configuration).
+      # Only the host side changes them (ddev addon get, ddev start, editor).
+      - ./:/workspace/.ddev:ro
+      - ../.devcontainer:/workspace/.devcontainer:ro
       - ddev-global-cache:/mnt/ddev-global-cache
       # Host bind-mount for Claude Code auth state. Per-project (organised
       # under ~/.ddev-agents/projects/<project>/ on the host) so chat history
