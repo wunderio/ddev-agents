@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `.ddev/` and `.devcontainer/` are mounted read-only in the `agents` container.
+  Files in these folders drive commands that run on the host, so only the host
+  side should change them. DDEV, `ddev addon get` and the editor write them from
+  the host as before.
+
 ## [1.2.3] - 2026-10-27
 
 ### Added

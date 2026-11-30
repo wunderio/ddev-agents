@@ -125,6 +125,7 @@ The agents container communicates with the DDEV web container via SSH:
 -   **Automatic User Detection**: The DDEV user is detected from `/var/www/html` ownership in the web container
 -   **No Docker Socket**: The agents container has no access to the Docker daemon — all command execution goes through SSH
 -   **Security Hardened**: All Linux capabilities dropped, privilege escalation disabled
+-   **Read-only project config**: `.ddev/` and `.devcontainer/` are mounted read-only in the agents container, because files there drive commands that run on the host
 
 ### MCP Tools
 
